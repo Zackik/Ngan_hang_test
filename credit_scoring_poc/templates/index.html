@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alternative Data Credit Scoring — Pastel Dashboard 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .font-baloo { font-family: 'Baloo 2', cursive; }
+    </style>
+</head>
+<body class="bg-[#fff5f9] text-[#2d2d2d] min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        
+        <header class="text-center mb-10 border-b-2 border-[#ffe0ed] pb-6 relative">
+            <div class="inline-flex items-center gap-2 text-2xl font-baloo font-800 text-[#ff6b9d] mb-1">
+                <span>🌸</span> ALTERNATIVE DATA CREDIT SCORING
+            </div>
+            <p class="text-gray-500 text-sm font-semibold">Hệ thống phân tích rủi ro & Chấm điểm tín dụng thế hệ mới</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-[24px] shadow-[0_8px_32px_rgba(255,107,157,0.08)] border-2 border-[#ffe0ed]">
+                <h2 class="text-lg font-baloo font-800 mb-5 text-[#ff6b9d] flex items-center gap-2">
+                    📋 Nhập Thông Tin Khách Hàng
+                </h2>
+                <form id="scoringForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Mã khách hàng (Client ID)</label>
+                        <input type="text" id="client_id" value="USR_1050" class="w-full bg-[#fff5f9] border-2 border-[#ffe0ed] rounded-xl px-4 py-2.5 text-gray-800 font-semibold focus:outline-none focus:border-[#ff6b9d] transition" required>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Tuổi</label>
+                            <input type="number" id="age" value="72" class="w-full bg-[#fff5f9] border-2 border-[#ffe0ed] rounded-xl px-4 py-2.5 text-gray-800 font-semibold focus:outline-none focus:border-[#ff6b9d] transition" required>
+                        </div>
+                        <div class="flex items-center h-full pt-6">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="is_disabled" class="sr-only peer">
+                                <div class="relative w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#4ecdc4]"></div>
+                                <span class="ms-3 text-sm font-semibold text-gray-500">Trạng thái khuyết tật</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Thanh toán hóa đơn</label>
+                            <select id="bill_payment_status" class="w-full bg-[#fff5f9] border-2 border-[#ffe0ed] rounded-xl px-4 py-2.5 text-gray-800 font-semibold focus:outline-none focus:border-[#ff6b9d] transition">
+                                <option value="0">Đúng hạn</option>
+                                <option value="1">Trễ hạn</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Trọng số viễn thông (0.0 - 1.0)</label>
+                            <input type="number" id="telecom_data_weight" value="0.8" step="0.1" min="0" max="1" class="w-full bg-[#fff5f9] border-2 border-[#ffe0ed] rounded-xl px-4 py-2.5 text-gray-800 font-semibold focus:outline-none focus:border-[#ff6b9d] transition" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">User Consent Token (Nghị định 13)</label>
+                        <input type="text" id="user_consent_token" value="CONSENT_HASH_8F3D2A1C" class="w-full bg-[#ffe0ed]/40 border-2 border-dashed border-[#ffe0ed] rounded-xl px-4 py-2 text-gray-500 font-mono text-xs" readonly>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-[#ff6b9d] to-[#e91e8c] text-white font-bold py-3 px-4 rounded-full transition duration-300 mt-4 cursor-pointer shadow-[0_4px_14px_rgba(255,107,157,0.4)] hover:translate-y-[-1px] hover:shadow-[0_6px_20px_rgba(255,107,157,0.5)]">
+                        ✨ Thực Hiện Chấm Điểm Tín Dụng
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-white p-6 rounded-[24px] shadow-[0_8px_32px_rgba(255,107,157,0.08)] border-2 border-[#ffe0ed] flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-baloo font-800 mb-5 text-[#ff6b9d] flex items-center gap-2">
+                        📊 Kết Quả Đánh Giá Real-time
+                    </h2>
+                    <div id="resultPlaceholder" class="text-gray-400 text-center py-24 border-2 border-dashed border-[#ffe0ed] rounded-2xl bg-[#fff5f9]/50 font-semibold text-sm">
+                        Bấm nút chấm điểm để kích hoạt mô hình đồ thị AI...
+                    </div>
+                    
+                    <div id="resultContent" class="hidden space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-[#fff5f9] p-4 rounded-xl border-2 border-[#ffe0ed] text-center">
+                                <p class="text-[11px] text-gray-500 font-extrabold uppercase tracking-wider">Điểm rủi ro (Risk Score)</p>
+                                <p id="resRiskScore" class="text-4xl font-baloo font-800 text-[#coral] mt-1">0.00</p>
+                            </div>
+                            <div class="bg-[#fff5f9] p-4 rounded-xl border-2 border-[#ffe0ed] text-center flex flex-col justify-center items-center">
+                                <p class="text-[11px] text-gray-500 font-extrabold uppercase tracking-wider">Hành động hệ thống</p>
+                                <p id="resDecision" class="text-lg font-bold mt-1">—</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl border-2 border-[#ffe0ed] space-y-2 text-sm">
+                            <div class="flex justify-between border-b border-[#fff5f9] pb-2"><span class="text-gray-500 font-semibold">Khoảng cách kết nối đồ thị:</span> <span id="resDistance" class="font-extrabold text-gray-800">0</span></div>
+                            <div class="flex justify-between border-b border-[#fff5f9] pb-2"><span class="text-gray-500 font-semibold">Mã bảo mật ẩn danh:</span> <span id="resToken" class="font-mono text-[#ff6b9d] text-xs font-bold">TOKEN_...</span></div>
+                            <div class="flex justify-between"><span class="text-gray-500 font-semibold">Xác thực pháp lý (NĐ13):</span> <span class="text-[#4ecdc4] font-extrabold">✓ Đã thông qua</span></div>
+                        </div>
+
+                        <div class="bg-[#d0f5f3] p-4 rounded-xl border-2 border-[#4ecdc4]/30">
+                            <p class="text-xs text-[#2b928b] font-extrabold uppercase tracking-wider mb-1">📢 Luồng thông báo nhân văn:</p>
+                            <p id="resNotifications" class="text-sm text-gray-700 font-medium italic">Chưa có thông báo nào được đẩy đi.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5 text-center text-xs text-gray-400 font-semibold">
+                    Hệ thống tự động đồng bộ hóa đồ thị sang cơ sở dữ liệu Neo4j.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('scoringForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            document.getElementById('resultPlaceholder').classList.add('hidden');
+            document.getElementById('resultContent').classList.remove('hidden');
+            
+            const payload = {
+                client_id: document.getElementById('client_id').value,
+                age: parseInt(document.getElementById('age').value),
+                is_disabled: document.getElementById('is_disabled').checked,
+                bill_payment_status: parseInt(document.getElementById('bill_payment_status').value),
+                telecom_data_weight: parseFloat(document.getElementById('telecom_data_weight').value),
+                user_consent_token: document.getElementById('user_consent_token').value,
+                consent_timestamp: new Date().toISOString()
+            };
+
+            try {
+                const response = await fetch('/api/v1/score-client', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('resRiskScore').innerText = data.risk_score;
+                    
+                    const decisionEl = document.getElementById('resDecision');
+                    decisionEl.innerText = data.risk_status;
+                    if(data.risk_status === 'Rejected') {
+                        decisionEl.className = 'text-lg font-bold text-red-500 mt-1';
+                    } else if (data.risk_status === 'Review') {
+                        decisionEl.className = 'text-lg font-bold text-amber-500 mt-1';
+                    } else {
+                        decisionEl.className = 'text-lg font-bold text-[#4ecdc4] mt-1';
+                    }
+
+                    document.getElementById('resDistance').innerText = data.graph_distance;
+                    document.getElementById('resToken').innerText = data.secure_guardian_token;
+                    document.getElementById('resNotifications').innerText = data.notifications.length > 0 ? data.notifications.join(' | ') : "Thông báo In-App chuẩn.";
+                } else {
+                    alert('Có lỗi xảy ra khi gọi API: ' + response.status);
+                }
+            } catch (err) {
+                alert('Không thể kết nối đến API Server: ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>

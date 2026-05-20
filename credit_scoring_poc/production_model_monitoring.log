@@ -1,0 +1,15 @@
+Age: 72 | Disabled: False | Decision: Rejected
+Age: 72 | Disabled: False | Decision: Approved
+Age: 72 | Disabled: False | Decision: Approved
+Age: 72 | Disabled: False | Decision: Approved
+Age: 22 | Disabled: False | Decision: Approved
+Age: 22 | Disabled: False | Decision: Approved
+Age: 22 | Disabled: False | Decision: Approved
+Age: 22 | Disabled: False | Decision: Review
+Age: 22 | Disabled: False | Decision: Rejected
+Age: 22 | Disabled: False | Decision: Review
+Age: 22 | Disabled: True | Decision: Review
+Age: 22 | Disabled: True | Decision: Rejected
+Age: 22 | Disabled: True | Decision: Review
+Age: 22 | Disabled: False | Decision: Review
+Age: 22 | Disabled: False | Decision: Approved

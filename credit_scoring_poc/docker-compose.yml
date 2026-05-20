@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  # Tầng Mạng Lưới (Graph Database Layer)
+  neo4j-db:
+    image: neo4j:latest
+    container_name: credit_neo4j_prod
+    ports:
+      - "7474:7474" # Cổng giao diện Browser
+      - "7687:7687" # Cổng kết nối Bolt
+    environment:
+      - NEO4J_AUTH=neo4j/your_password
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    networks:
+      - credit_network
+
+  # Tầng API & Core AI (FastAPI + CatBoost Layer)
+  credit-api:
+    build: .
+    container_name: credit_api_prod
+    ports:
+      - "8000:8000"
+    environment:
+      # Thay đổi localhost thành tên service 'neo4j-db' để kết nối nội bộ trong Docker
+      - NEO4J_URI=bolt://neo4j-db:7687 
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=your_password
+    depends_on:
+      - neo4j-db
+    networks:
+      - credit_network
+
+networks:
+  credit_network:
+    driver: bridge
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+
+services:
+  # Thêm dịch vụ Redis làm Broker điều phối tin nhắn/cuộc gọi
+  redis-queue:
+    image: redis:alpine
+    container_name: credit_redis_prod
+    ports:
+      - "6379:6379"
+    networks:
+      - credit_network
+  
+  # Các dịch vụ neo4j-db và credit-api giữ nguyên nhưng kết nối thêm vào redis
+version: '3.8'
+
+services:
+  # 1. Cơ sở dữ liệu đồ thị
+  neo4j-db:
+    image: neo4j:latest
+    container_name: credit_neo4j_prod
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/your_password
+    networks:
+      - credit_network
+
+  # 2. Hàng đợi trung gian cho cuộc gọi Voice Bot (Mới bổ sung cho Production)
+  redis-broker:
+    image: redis:alpine
+    container_name: credit_redis_prod
+    ports:
+      - "6379:6379"
+    networks:
+      - credit_network
+
+  # 3. Lõi API Core AI Chấm điểm
+  credit-api:
+    build: .
+    container_name: credit_api_prod
+    ports:
+      - "8000:8000"
+    environment:
+      - NEO4J_URI=bolt://neo4j-db:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=your_password
+      - REDIS_URI=redis://redis-broker:6379/0
+    depends_on:
+      - neo4j-db
+      - redis-broker
+    networks:
+      - credit_network
+
+networks:
+  credit_network:
+    driver: bridge

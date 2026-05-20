@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+catboost
+neo4j
+pandas
+numpy
+redis
+celery
